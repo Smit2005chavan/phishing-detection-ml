@@ -1,55 +1,125 @@
 Phishing Website Detection using Machine Learning
-
 1. Problem Domain
-In the evolving landscape of cybersecurity, phishing remains a critical threat where attackers create deceptive websites to steal user credentials. Static detection systems like blacklists are often insufficient because these threats change dynamically. This project leverages Machine Learning to identify and mitigate these digital threats effectively.
+
+In today’s rapidly evolving cybersecurity environment, phishing continues to be one of the most common and dangerous threats. Attackers create fake websites that closely resemble legitimate ones to trick users into revealing sensitive information such as login credentials, banking details, or personal data.
+
+Traditional detection methods like blacklists or rule-based systems are not always effective because phishing websites frequently change their structure and domains. To address this challenge, this project applies Machine Learning techniques to automatically identify phishing websites and respond to threats more efficiently.
 
 2. Problem Statement
-The goal of this project is to develop a machine learning model that classifies websites as phishing or legitimate with at least 90% accuracy. This enables early warning and automated takedown actions, reducing user exposure and financial loss.
+
+The objective of this project is to design and develop a machine learning model that can accurately classify a website as either phishing or legitimate, with a minimum target accuracy of 90%.
+
+By enabling early detection, the system can help generate alerts or trigger automated actions, thereby reducing financial loss and protecting users from credential theft.
 
 3. Data Requirements
-The model utilizes a variety of features extracted from URLs and domain metadata:
 
+The model relies on multiple types of features extracted from URLs and related domain information. These features help distinguish malicious websites from genuine ones.
 
-URL-based features: Length, use of IP addresses, and special characters.
+Feature Categories:
 
+URL-based Features:
 
-WHOIS metadata: Domain age and registrar information.
+URL length
 
+Presence of IP address in URL
 
-Domain reputation: Data from VirusTotal or public blacklists.
+Use of special characters or suspicious patterns
 
+WHOIS and Domain Metadata:
 
-Website content: HTML tags and script-based features.
+Domain age
 
+Domain registration duration
 
-Format & Sources: Data is processed in CSV or JSON format, primarily sourced from PhishTank and OpenPhish.
+Registrar information
 
-4. Output & Evaluation
+Domain Reputation:
 
-Format: Binary classification (0: Legitimate, 1: Phishing).
+Information from public blacklists
 
+Threat intelligence sources such as VirusTotal
 
-Metrics: The model is evaluated based on Accuracy, Precision, Recall, and F1-score.
+Website Content Features:
 
+HTML structure
 
-Real-time Performance: Target inference time is <1 second per URL for live monitoring.
+Script usage
+
+Form-based elements
+
+Data Format and Sources
+
+The dataset is stored in structured formats such as CSV or JSON. Data is primarily collected from publicly available sources like PhishTank and OpenPhish, along with curated datasets used for academic research.
+
+4. Output and Evaluation
+Output Format
+
+The problem is formulated as a binary classification task:
+
+0 → Legitimate website
+
+1 → Phishing website
+
+Evaluation Metrics
+
+The model performance is evaluated using:
+
+Accuracy
+
+Precision
+
+Recall
+
+F1-score
+
+These metrics ensure that the system not only detects phishing websites effectively but also minimizes false alarms.
+
+Real-Time Requirement
+
+For practical deployment, the system is expected to process each URL in under one second. This makes it suitable for live monitoring systems such as browser plugins, email scanners, or network firewalls.
 
 5. Assumptions and Constraints
+Constraints
 
-Constraints: High real-time performance is required for automated scanners, and labeled phishing data is often limited.
+Real-time detection requires low-latency models.
 
+Labeled phishing datasets are often limited and may not fully represent emerging attack patterns.
 
-Assumptions: It is assumed that provided datasets are representative of real-world traffic and that URL features are sufficient for distinction.
+Assumptions
 
+The dataset used is representative of real-world traffic.
 
-Ethical Consideration: Efforts are made to minimize false positives to prevent disrupting legitimate business operations.
+URL and domain-based features provide sufficient discriminatory power for classification.
+
+Ethical Consideration
+
+Special attention is given to reducing false positives, as incorrectly flagging legitimate websites may disrupt business operations and user trust.
 
 6. Feasibility and Impact
+Feasibility
 
-Feasibility: Lightweight models like Decision Trees are suitable for resource-constrained environments, while Transformers (URL-BERT) can be used for higher accuracy with more compute power.
+The system can be implemented using lightweight models such as Decision Trees or Random Forests for fast performance in low-resource environments.
 
+For higher accuracy and advanced analysis, more complex models like Transformer-based architectures (e.g., URL-BERT) can be used when computational resources are available.
 
-Impact: This system reduces manual investigation workloads and can be integrated directly into browser extensions or email filters.
+Impact
 
-7. Refinement and Updates
-This documentation will be updated as the dataset evolves, model performance improves, or stakeholder feedback is received.
+Reduces manual effort required for threat analysis
+
+Enhances automated phishing detection systems
+
+Can be integrated into browser extensions, email filtering systems, and enterprise security platforms
+
+7. Future Improvements and Updates
+
+This documentation and system design will be updated as:
+
+New phishing datasets become available
+
+Model performance improves
+
+Feedback from users or stakeholders is received
+
+New threat patterns emerge
+
+Continuous refinement ensures the system remains relevant and effective against evolving phishing techniques.
