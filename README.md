@@ -1,125 +1,51 @@
-Phishing Website Detection using Machine Learning
-1. Problem Domain
+# Phishing Website Detection with Machine Learning
 
-In today’s rapidly evolving cybersecurity environment, phishing continues to be one of the most common and dangerous threats. Attackers create fake websites that closely resemble legitimate ones to trick users into revealing sensitive information such as login credentials, banking details, or personal data.
+An academic project proposal and system-design outline for detecting phishing websites using machine-learning techniques and URL/domain-related signals.
 
-Traditional detection methods like blacklists or rule-based systems are not always effective because phishing websites frequently change their structure and domains. To address this challenge, this project applies Machine Learning techniques to automatically identify phishing websites and respond to threats more efficiently.
+## Problem
 
-2. Problem Statement
+Phishing websites imitate legitimate services to trick visitors into disclosing credentials, financial details, or other sensitive information. This project explores how machine learning can support the classification of a website or URL as **phishing** or **legitimate**.
 
-The objective of this project is to design and develop a machine learning model that can accurately classify a website as either phishing or legitimate, with a minimum target accuracy of 90%.
+## Proposed detection signals
 
-By enabling early detection, the system can help generate alerts or trigger automated actions, thereby reducing financial loss and protecting users from credential theft.
+| Feature family | Examples |
+|---|---|
+| URL structure | URL length, IP-address use, suspicious characters and patterns |
+| Domain metadata | Domain age, registration duration, registrar information |
+| Reputation | Public threat-intelligence and blacklist signals |
+| Page structure | HTML structure, scripts, and form-related indicators |
 
-3. Data Requirements
+Potential data sources listed during project planning include PhishTank, OpenPhish, VirusTotal, and publicly available academic datasets. Review each provider's terms and access requirements before collecting data.
 
-The model relies on multiple types of features extracted from URLs and related domain information. These features help distinguish malicious websites from genuine ones.
+## Proposed workflow
 
-Feature Categories:
+1. Identify and document suitable, permitted datasets.
+2. Clean and validate records, labels, and feature values.
+3. Extract URL and domain features.
+4. Train and compare baseline classifiers such as Decision Tree and Random Forest.
+5. Evaluate using accuracy, precision, recall, F1-score, and false-positive analysis.
+6. Assess inference latency and document limitations before considering deployment.
 
-URL-based Features:
+## Evaluation goals
 
-URL length
+The original project specification sets a target accuracy of 90% and a sub-second prediction-time goal. These are **design targets**, not reported achieved results. Any performance claim should be accompanied by the dataset version, split strategy, class distribution, and measured metrics.
 
-Presence of IP address in URL
+## Technology direction
 
-Use of special characters or suspicious patterns
+**Python** · **Pandas** · **Scikit-learn** · **URL/domain feature engineering** · **Threat-intelligence data**
 
-WHOIS and Domain Metadata:
+## Responsible use
 
-Domain age
+- Use datasets and services only within their licences and terms.
+- Do not visit or interact with suspicious live sites unnecessarily.
+- Do not submit real credentials to test pages.
+- Treat automated classifications as risk signals, not definitive proof.
+- Review false positives carefully before blocking or taking action.
 
-Domain registration duration
+## Project status
 
-Registrar information
+This repository's documented material describes the problem, candidate features, requirements, and proposed evaluation. Consult the source files for the implementation status; this README does not claim that every proposed feature or real-time integration is implemented.
 
-Domain Reputation:
+---
 
-Information from public blacklists
-
-Threat intelligence sources such as VirusTotal
-
-Website Content Features:
-
-HTML structure
-
-Script usage
-
-Form-based elements
-
-Data Format and Sources
-
-The dataset is stored in structured formats such as CSV or JSON. Data is primarily collected from publicly available sources like PhishTank and OpenPhish, along with curated datasets used for academic research.
-
-4. Output and Evaluation
-Output Format
-
-The problem is formulated as a binary classification task:
-
-0 → Legitimate website
-
-1 → Phishing website
-
-Evaluation Metrics
-
-The model performance is evaluated using:
-
-Accuracy
-
-Precision
-
-Recall
-
-F1-score
-
-These metrics ensure that the system not only detects phishing websites effectively but also minimizes false alarms.
-
-Real-Time Requirement
-
-For practical deployment, the system is expected to process each URL in under one second. This makes it suitable for live monitoring systems such as browser plugins, email scanners, or network firewalls.
-
-5. Assumptions and Constraints
-Constraints
-
-Real-time detection requires low-latency models.
-
-Labeled phishing datasets are often limited and may not fully represent emerging attack patterns.
-
-Assumptions
-
-The dataset used is representative of real-world traffic.
-
-URL and domain-based features provide sufficient discriminatory power for classification.
-
-Ethical Consideration
-
-Special attention is given to reducing false positives, as incorrectly flagging legitimate websites may disrupt business operations and user trust.
-
-6. Feasibility and Impact
-Feasibility
-
-The system can be implemented using lightweight models such as Decision Trees or Random Forests for fast performance in low-resource environments.
-
-For higher accuracy and advanced analysis, more complex models like Transformer-based architectures (e.g., URL-BERT) can be used when computational resources are available.
-
-Impact
-
-Reduces manual effort required for threat analysis
-
-Enhances automated phishing detection systems
-
-Can be integrated into browser extensions, email filtering systems, and enterprise security platforms
-
-7. Future Improvements and Updates
-
-This documentation and system design will be updated as:
-
-New phishing datasets become available
-
-Model performance improves
-
-Feedback from users or stakeholders is received
-
-New threat patterns emerge
-
-Continuous refinement ensures the system remains relevant and effective against evolving phishing techniques.
+Project by [Smit Chavan](https://github.com/Smit2005chavan).
