@@ -1,4 +1,6 @@
-# Phishing Website Detection with Machine Learning
+# Phishing Website Detection — ML System Design
+
+**Project focus:** Defensive phishing website classification research.
 
 An academic project proposal and system-design outline for detecting phishing websites using machine-learning techniques and URL/domain-related signals.
 
