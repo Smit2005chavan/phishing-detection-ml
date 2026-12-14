@@ -51,3 +51,13 @@ This repository's documented material describes the problem, candidate features,
 ---
 
 Project by [Smit Chavan](https://github.com/Smit2005chavan).
+
+
+## Related implementation experiments
+
+The following repositories contain related academic work on phishing datasets, URL features, and model evaluation. They are separate experiments with their own data and setup; use each README for its specific methodology and limitations.
+
+- [Phishing Dataset Preparation & Validation — Experiment 02](https://github.com/Smit2005chavan/mlcs-experiment-2)
+- [Phishing URL Feature Engineering & Analysis — Experiment 04](https://github.com/Smit2005chavan/mlcs-experiment-4)
+- [Phishing Detection Model Benchmark — Experiment 05](https://github.com/Smit2005chavan/mlcs-experiment-5)
+- [Malicious URL Detection Pipeline — Experiment 07](https://github.com/Smit2005chavan/mlcs-experiment-7)
